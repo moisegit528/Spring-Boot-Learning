@@ -17,13 +17,13 @@ public class AvaliacaoFisicaService {
     private final AlunosRepository alunosRepository;
     private final AvaliacoesFisicasRepository avaliacoesFisicasRepository;
 
-    public void criarAvaliacaoFisica(AvaliacaoFisicaDto avaliacaoFisicaDto) throws NotFoundException, BadRequestException {
+    public void criarAvaliacaoFisica(AvaliacaoFisicaDto avaliacaoFisicaDto) throws Exception {
         AlunosEntity aluno = alunosRepository.findById(avaliacaoFisicaDto.getAlunoId())
                 .orElseThrow(() -> new NotFoundException("Aluno não encontrado"));
 
         AvaliacoesFisicasEntity avaliacaoFisica = aluno.getAvaliacaoFisica();
         if (avaliacaoFisica != null) {
-            throw new BadRequestException("Avaliação Física já cadastrada para este aluno");
+            throw new NotFoundException("Avaliação Física já cadastrada para este aluno");
         }
 
         avaliacaoFisica = AvaliacoesFisicasEntity.builder()
@@ -35,5 +35,6 @@ public class AvaliacaoFisicaService {
         aluno.setAvaliacaoFisica(avaliacaoFisica);
         alunosRepository.save(aluno);
     }
+
 
 }

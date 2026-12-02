@@ -4,9 +4,9 @@ import br.com.moises.spring_boot_jpa.dto.AvaliacaoFisicaDto;
 import br.com.moises.spring_boot_jpa.exception.BadRequestException;
 import br.com.moises.spring_boot_jpa.exception.NotFoundException;
 import br.com.moises.spring_boot_jpa.service.AvaliacaoFisicaService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/v1/avaliacoes")
@@ -17,7 +17,7 @@ public class AvaliacoesFisicasController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void criarAvaliacaoFisica(@RequestBody AvaliacaoFisicaDto avaliacaoFisicaDto) throws NotFoundException, BadRequestException {
+    public void criarAvaliacaoFisica(@RequestBody AvaliacaoFisicaDto avaliacaoFisicaDto) throws Exception {
         avaliacaoFisicaService.criarAvaliacaoFisica(avaliacaoFisicaDto);
     }
 
