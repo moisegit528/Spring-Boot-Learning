@@ -42,7 +42,7 @@ public class TreinoService {
 
             exercicios.add(exercicio);
         }
-        
+
         treino = TreinosEntity.builder()
                 .nome(treinoDto.getNome())
                 .aluno(aluno)
