@@ -21,7 +21,7 @@ public class TreinoService {
 
     private final AlunosRepository alunosRepository;
     private final ExerciciosRepository exerciciosRepository;
-    private TreinosRepository treinosRepository;
+    private final TreinosRepository treinosRepository;
 
     public void criarTreino(TreinoDto treinoDto) throws NotFoundException, BadRequestException {
         Set<ExerciciosEntity> exercicios = new HashSet<>();
@@ -38,7 +38,7 @@ public class TreinoService {
 
         for (Integer exercicioId : treinoDto.getExerciciosIds() ) {
             ExerciciosEntity exercicio = exerciciosRepository.findById(exercicioId)
-                    .orElseThrow(() -> new NotFoundException("Exercício não encontrado"));
+                    .orElseThrow(() -> new NotFoundException(String.format("Exercício não encontrado", exercicioId)));
 
             exercicios.add(exercicio);
         }

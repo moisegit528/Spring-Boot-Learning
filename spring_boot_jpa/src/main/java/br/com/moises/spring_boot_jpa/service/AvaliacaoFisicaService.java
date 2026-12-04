@@ -5,10 +5,13 @@ import br.com.moises.spring_boot_jpa.database.model.AvaliacoesFisicasEntity;
 import br.com.moises.spring_boot_jpa.database.repository.AlunosRepository;
 import br.com.moises.spring_boot_jpa.database.repository.AvaliacoesFisicasRepository;
 import br.com.moises.spring_boot_jpa.dto.AvaliacaoFisicaDto;
+import br.com.moises.spring_boot_jpa.dto.AvaliacoesFisicasProjection;
 import br.com.moises.spring_boot_jpa.exception.BadRequestException;
 import br.com.moises.spring_boot_jpa.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -36,5 +39,8 @@ public class AvaliacaoFisicaService {
         alunosRepository.save(aluno);
     }
 
+    public List<AvaliacoesFisicasProjection> getAllAvaliacoes(){
+        return avaliacoesFisicasRepository.getAllAvaliacoes();
+    }
 
 }
