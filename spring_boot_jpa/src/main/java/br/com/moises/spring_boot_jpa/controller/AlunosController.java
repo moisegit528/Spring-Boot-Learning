@@ -31,4 +31,10 @@ public class AlunosController {
         return alunosService.getAlunoAvaliacao(alunoId);
     }
 
+    @DeleteMapping("{alunoId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletarAluno(@PathVariable Integer alunoId) throws NotFoundException {
+        alunosService.deletarAluno(alunoId);
+    }
+
 }

@@ -9,8 +9,11 @@ import br.com.moises.spring_boot_jpa.dto.AvaliacoesFisicasProjection;
 import br.com.moises.spring_boot_jpa.exception.BadRequestException;
 import br.com.moises.spring_boot_jpa.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import java.awt.print.Pageable;
 import java.util.List;
 
 @Service
@@ -41,6 +44,10 @@ public class AvaliacaoFisicaService {
 
     public List<AvaliacoesFisicasProjection> getAllAvaliacoes(){
         return avaliacoesFisicasRepository.getAllAvaliacoes();
+    }
+
+    public Page<AvaliacoesFisicasProjection> getAllAvaliacoesPageable(Integer page, Integer size) {
+        return avaliacoesFisicasRepository.getAllAvaliacoesPage(PageRequest.of(page, size));
     }
 
 }
