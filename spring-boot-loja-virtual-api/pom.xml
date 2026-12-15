@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>br.com.moises</groupId>
-	<artifactId>lojavirtualapi</artifactId>
+	<artifactId>spring-boot-loja-virtual-api</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>
