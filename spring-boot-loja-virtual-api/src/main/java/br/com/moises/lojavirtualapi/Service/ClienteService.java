@@ -28,7 +28,7 @@ public class ClienteService {
 
     void deleteCliente(ClienteDto clienteDto) throws BadRequestionException {
         ClienteEntity cliente = clienteRepository.findByEmail(clienteDto.getEmail());
-        if(cliente ){
+        if( ){
             throw new BadRequestionException("Email não encontrado no sistema");
         }
     }
