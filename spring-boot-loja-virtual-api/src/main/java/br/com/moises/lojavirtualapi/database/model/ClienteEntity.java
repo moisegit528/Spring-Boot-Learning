@@ -11,18 +11,18 @@ import java.util.UUID;
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 @Setter
 @Getter
+@Builder
 public class ClienteEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     private String nome;
     private String email;
 
-    @OneToMany(mappedBy = "pedido")
+    @OneToMany(mappedBy = "cliente")
     private Set<PedidoEntity> pedidos  = new HashSet<>();
 
 

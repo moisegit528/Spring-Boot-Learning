@@ -1,8 +1,8 @@
 package br.com.moises.lojavirtualapi.Handler;
 
 import br.com.moises.lojavirtualapi.Dto.ErroResponseDto;
-import br.com.moises.spring_boot_jpa.exception.BadRequestException;
-import br.com.moises.spring_boot_jpa.exception.NotFoundException;
+import br.com.moises.lojavirtualapi.Exception.BadRequestionException;
+import br.com.moises.lojavirtualapi.Exception.NotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalHandlerException {
 
-    @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<ErroResponseDto> handleBadRequestException(BadRequestException ex) {
+    @ExceptionHandler(BadRequestionException.class)
+    public ResponseEntity<ErroResponseDto> handleBadRequestException(BadRequestionException ex) {
         ErroResponseDto responseBad = ErroResponseDto.builder()
                 .message(ex.getMessage())
                 .status(HttpStatus.BAD_REQUEST.value())

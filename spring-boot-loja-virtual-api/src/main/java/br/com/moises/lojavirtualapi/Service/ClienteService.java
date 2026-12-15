@@ -1,7 +1,8 @@
 package br.com.moises.lojavirtualapi.Service;
 
 import br.com.moises.lojavirtualapi.Dto.ClienteDto;
-import br.com.moises.lojavirtualapi.Exception.BadRequestionException;import br.com.moises.lojavirtualapi.database.model.ClienteEntity;
+import br.com.moises.lojavirtualapi.Exception.BadRequestionException;
+import br.com.moises.lojavirtualapi.database.model.ClienteEntity;
 import br.com.moises.lojavirtualapi.database.repository.ClienteRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,10 +19,17 @@ public class ClienteService {
            throw new BadRequestionException ("Email já cadastrado no sistema");
        }
        cliente = ClienteEntity.builder()
-               .email(clienteDto.getEmail())
+               .nome(clienteDto.getNome())
                .email(clienteDto.getEmail())
                .build();
 
        clienteRepository.save(cliente);
+    }
+
+    void deleteCliente(ClienteDto clienteDto) throws BadRequestionException {
+        ClienteEntity cliente = clienteRepository.findByEmail(clienteDto.getEmail());
+        if(cliente ){
+            throw new BadRequestionException("Email não encontrado no sistema");
+        }
     }
 }

@@ -3,7 +3,6 @@ package br.com.moises.lojavirtualapi.Controller;
 import br.com.moises.lojavirtualapi.Dto.ClienteDto;
 import br.com.moises.lojavirtualapi.Exception.BadRequestionException;
 import br.com.moises.lojavirtualapi.Service.ClienteService;
-import br.com.moises.spring_boot_jpa.exception.BadRequestException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
