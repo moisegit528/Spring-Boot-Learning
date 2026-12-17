@@ -8,6 +8,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/cliente")
 @RequiredArgsConstructor
@@ -19,5 +21,17 @@ public class ClienteController {
     @ResponseStatus(HttpStatus.CREATED)
     void novoCliente(@Valid @RequestBody ClienteDto clienteDto) throws BadRequestionException {
         clienteService.novoCliente(clienteDto);
+    }
+
+    @GetMapping("/list")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    List<ClienteDto> listarCliente() {
+        return clienteService.listarCliente();
+    }
+
+    @DeleteMapping("/delete/{email}")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    void deleteCliente(@PathVariable String email) throws BadRequestionException {
+        clienteService.deleteCliente(email);
     }
 }
