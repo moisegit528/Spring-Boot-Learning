@@ -11,4 +11,6 @@ public interface ClienteRepository extends JpaRepository<ClienteEntity, UUID> {
 
     ClienteEntity findByEmail(String email);
     Optional<ClienteEntity> deleteByEmail(String email);
+    Optional<ClienteEntity> findByCpf(Integer cpf);
+
 }

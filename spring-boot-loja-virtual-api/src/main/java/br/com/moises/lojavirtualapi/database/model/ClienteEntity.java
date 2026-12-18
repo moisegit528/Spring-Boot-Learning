@@ -21,6 +21,7 @@ public class ClienteEntity {
     private UUID id;
     private String nome;
     private String email;
+    private Integer cpf;
 
     @OneToMany(mappedBy = "cliente")
     private Set<PedidoEntity> pedidos  = new HashSet<>();

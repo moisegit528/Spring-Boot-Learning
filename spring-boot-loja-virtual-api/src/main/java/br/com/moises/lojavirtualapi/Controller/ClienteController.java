@@ -29,6 +29,8 @@ public class ClienteController {
         return clienteService.listarCliente();
     }
 
+
+
     @DeleteMapping("/delete/{email}")
     @ResponseStatus(HttpStatus.ACCEPTED)
     void deleteCliente(@PathVariable String email) throws BadRequestionException {
