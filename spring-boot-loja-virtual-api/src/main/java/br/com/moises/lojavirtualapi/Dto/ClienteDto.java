@@ -15,7 +15,7 @@ import lombok.*;
 public class ClienteDto {
 
     @NotNull
-    private Integer cpf;
+    private String cpf;
     @NotBlank
     private String nome;
     @NotBlank

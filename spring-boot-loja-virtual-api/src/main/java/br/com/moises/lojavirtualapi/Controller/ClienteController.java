@@ -23,13 +23,18 @@ public class ClienteController {
         clienteService.novoCliente(clienteDto);
     }
 
+
     @GetMapping("/list")
     @ResponseStatus(HttpStatus.ACCEPTED)
     List<ClienteDto> listarCliente() {
         return clienteService.listarCliente();
     }
 
-
+    @GetMapping("/{cpf}")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    ClienteDto findByCpf(@PathVariable String cpf) {
+       return clienteService.findByCpf(cpf);
+    }
 
     @DeleteMapping("/delete/{email}")
     @ResponseStatus(HttpStatus.ACCEPTED)

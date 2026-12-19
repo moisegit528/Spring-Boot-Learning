@@ -1,6 +1,5 @@
 package br.com.moises.lojavirtualapi.database.model;
 
-
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -20,11 +19,12 @@ public class ClienteEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     private String nome;
+    @Column(unique = true, nullable = false)
     private String email;
-    private Integer cpf;
+    @Column(unique = true, nullable = false)
+    private String cpf;
 
     @OneToMany(mappedBy = "cliente")
     private Set<PedidoEntity> pedidos  = new HashSet<>();
-
 
 }
